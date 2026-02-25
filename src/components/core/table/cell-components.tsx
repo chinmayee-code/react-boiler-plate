@@ -38,7 +38,7 @@ export function CopyableCell({
       toast.success( 'Copied!', {description: toastMessage});
       onCopySuccess?.();
       setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
+    } catch (_err) {
       toast.error('Could not copy to clipboard');
       onCopyError?.();
     }

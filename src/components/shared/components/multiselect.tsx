@@ -70,7 +70,7 @@ export const MultiSelect = React.forwardRef<
       maxCount = 3,
       maxSelectionLimit, // No default - unlimited if not provided
       modalPopover = false,
-      asChild = false,
+      asChild: _asChild = false,
       className,
       noResultText = 'No options found',
       showLimitMessage = true,

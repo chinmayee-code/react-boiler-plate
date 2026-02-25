@@ -75,18 +75,13 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
 		throw new Error("Session expired. Please sign in again.");
 	}
 
-	try {
-		const response = await apiClient({
-			url: path,
-			method: options.method || "GET",
-			...options
-		});
+	const response = await apiClient({
+		url: path,
+		method: options.method || "GET",
+		...options
+	});
 
-		return response.data as T;
-	} catch (error) {
-		// Re-throw the error (already formatted by interceptor)
-		throw error;
-	}
+	return response.data as T;
 }
 
 // Export axios instance for direct use if needed

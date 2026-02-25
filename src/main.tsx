@@ -1,5 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { I18nextProvider } from "react-i18next";
 import { createRouter, RouterProvider } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
 
@@ -11,6 +12,7 @@ import DefaultError from "./pages/error/default-error";
 import { Toaster } from "./components/ui/sonner";
 import { createRouteProgress } from "./config/route-progress";
 import { NetworkGate } from "./components/core/system/network-gate";
+import i18n from "./i18n";
 window.addEventListener("vite:preloadError", async (event) => {
 	event.preventDefault();
 	// Get current count from session storage or initialize to 0
@@ -69,9 +71,11 @@ router.subscribe("onResolved", () => {
 });
 createRoot(document.getElementById("root")!).render(
 	<StrictMode>
-		<NetworkGate>
-			<RouterProvider router={router} />
-			<Toaster />
-		</NetworkGate>
+		<I18nextProvider i18n={i18n}>
+			<NetworkGate>
+				<RouterProvider router={router} />
+				<Toaster />
+			</NetworkGate>
+		</I18nextProvider>
 	</StrictMode>
 );

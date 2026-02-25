@@ -101,8 +101,8 @@ export default tseslint.config(
 				}
 			],
 
-			// Disable the base ESLint rule as @typescript-eslint/no-unused-vars handles it better
-			"no-unused-vars": "warn",
+			// Disable the base ESLint rule; the TS-aware rule below is used instead
+			"no-unused-vars": "off",
 
 			// Prevent unused imports (catches imports that are never used)
 			"no-unused-private-class-members": "error"
