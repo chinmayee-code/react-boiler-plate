@@ -5,6 +5,7 @@ import { createRouter, RouterProvider } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
 
 import { Loader } from "./components";
+import { ThemeProvider } from "./components/theme-provider";
 import "./styles/global.css";
 import { queryClient } from "./hooks";
 import PageNotFound from "./pages/error/404";
@@ -71,11 +72,13 @@ router.subscribe("onResolved", () => {
 });
 createRoot(document.getElementById("root")!).render(
 	<StrictMode>
-		<I18nextProvider i18n={i18n}>
-			<NetworkGate>
-				<RouterProvider router={router} />
-				<Toaster />
-			</NetworkGate>
-		</I18nextProvider>
+		<ThemeProvider defaultTheme="system" enableSystem>
+			<I18nextProvider i18n={i18n}>
+				<NetworkGate>
+					<RouterProvider router={router} />
+					<Toaster />
+				</NetworkGate>
+			</I18nextProvider>
+		</ThemeProvider>
 	</StrictMode>
 );

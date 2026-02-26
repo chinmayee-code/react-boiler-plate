@@ -2,6 +2,7 @@ import { Bell, User } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { LanguageSwitcher } from "@/components/core/system/language-switcher";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import {
@@ -23,6 +24,7 @@ export function Topbar() {
 
       <div className="flex items-center gap-2">
         <LanguageSwitcher />
+        <ThemeToggle />
 
         <Button
           variant="outline"
